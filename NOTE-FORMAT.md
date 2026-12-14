@@ -27,6 +27,7 @@ Draft, December 2026. This is the shape of every note in the Aral Sea prototype,
 | `status` | yes | How the note reached the map: `seed` (written for the study), `call` (an open call waiting for its author), `visitor`, `invited`, or `mine` (a visitor's own note, kept in their browser). |
 | `statusText` | no | One line on the author's standpoint, for example "written from research, not from the place". |
 | `review` | no | What was corrected after review, by whom and when. |
+| `original` | no | The note in the language its author gave it, as `{ lang, label, text }`, when `text` is a translation. Shown next to the translation. |
 | `photos`, `cap` | no | Photographs with alt text, and a caption with credit. |
 
 ### Kinds
@@ -40,7 +41,7 @@ Draft, December 2026. This is the shape of every note in the Aral Sea prototype,
 
 Not yet in the prototype:
 
-- `lang` and `translation`: the language the note was given in, and who translated it.
+- `translator`: who translated a note shown in translation.
 - `consent`: how and when the author agreed to publication, and whether the note may go into the open dataset.
 - `reviewers`: the two readers who checked that the kind fits the statement (one from the sciences, one from the place or the arts).
 - `withdrawn`: a record that the author withdrew the note, without keeping its text.
@@ -54,9 +55,10 @@ The first note from a resident of Aralsk, as it appears in `assets/app.js`:
   id: "i3", lat: 46.795, lng: 61.665, r: 10000,
   kind: "situated", blind: true, from: 2025, to: 2026,
   status: "invited",
-  author: "Akimzhan Satybayev, driver and guide, Aralsk",
+  author: "Akimzhan Satybayev, local guide, Aralsk",
   text: "Nothing has changed. The water goes away every day; there is little water. The fishermen catch fish while there are fish, but the water is leaving. But people live in Aralsk and in the villages.",
   statusText: "A note from a resident of Aralsk, spoken in Russian and translated into English",
+  original: { lang: "ru", label: "Russian", text: "Ничего не изменилось. Вода каждый день уходит, воды мало. Рыбаки ловят рыбу, пока есть рыба, а вода уходит. Но люди живут в Аральске и в аулах." },
   source: { label: "Voice message, 14 December 2026" }
 }
 ```

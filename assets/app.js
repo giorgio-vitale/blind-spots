@@ -120,9 +120,10 @@
       statusText: "An invited note from a scientist who studies this dust: written from research, not from the place",
       source: { label: "Banks, Heinold and Schepanski (2022), Journal of Geophysical Research: Atmospheres", url: "https://doi.org/10.1029/2022JD036618" } },
     /* First note from a resident. Spoken in Russian in a voice message on 14 December 2026, translated, and approved by the author for publication under his name. */
-    { id: "i3", lat: 46.795, lng: 61.665, r: 10000, kind: "situated", blind: true, from: 2025, to: MAX_YEAR, status: "invited", author: "Akimzhan Satybayev, driver and guide, Aralsk",
+    { id: "i3", lat: 46.795, lng: 61.665, r: 10000, kind: "situated", blind: true, from: 2025, to: MAX_YEAR, status: "invited", author: "Akimzhan Satybayev, local guide, Aralsk",
       text: "Nothing has changed. The water goes away every day; there is little water. The fishermen catch fish while there are fish, but the water is leaving. But people live in Aralsk and in the villages.",
       statusText: "A note from a resident of Aralsk, spoken in Russian and translated into English",
+      original: { lang: "ru", label: "Russian", text: "Ничего не изменилось. Вода каждый день уходит, воды мало. Рыбаки ловят рыбу, пока есть рыба, а вода уходит. Но люди живут в Аральске и в аулах." },
       source: { label: "Voice message, 14 December 2026" } }
   );
 
@@ -337,6 +338,7 @@
     }
     var dl = $("d-meta"); dl.textContent = "";
     function row(a, node) { var d = el("div"); d.appendChild(el("dt", null, a)); var dd = el("dd"); if (typeof node === "string") dd.textContent = node; else dd.appendChild(node); d.appendChild(dd); dl.appendChild(d); }
+    if (n.original) { var og = el("span", null, n.original.text); og.lang = n.original.lang; row("In " + n.original.label, og); }
     row("Kind", k.def);
     row(n.day ? "Day" : "Years", n.day ? dayLabel(n.day) : yearsLabel(n));
     row("Place", n.lat.toFixed(2) + "° N, " + n.lng.toFixed(2) + "° E, " + radiusLabel(n.r));
