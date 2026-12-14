@@ -70,9 +70,6 @@
     { id: "s5", lat: 43.77, lng: 59.03, r: 10000, kind: "situated", blind: true, from: 1960, to: MAX_YEAR, status: "call",
       text: "Wanted: a voice from Moynaq, Uzbekistan, once a fishing port. This map holds no words yet from the people who worked this shore, and no one else should write this note for them.",
       source: null },
-    { id: "s6", lat: 46.8, lng: 61.67, r: 10000, kind: "situated", blind: true, from: 1960, to: MAX_YEAR, status: "call",
-      text: "Wanted: a voice from Aral (Aralsk), Kazakhstan, once the northern port. What has changed here since the dam, as seen by the people on site and not from orbit?",
-      source: null },
     { id: "s7", lat: 45.5, lng: 60.6, r: 40000, kind: "interpretation", blind: true, from: 2016, to: 2024, status: "seed",
       text: "Change the lens to Sentinel-2 cloudless. Its picture of a year is stitched together from many different days, keeping only the cloud-free pieces. The eastern basin fills and empties with the Amu Darya, so one picture can join water from one month to dry ground from another. It may show a sea that nobody saw on any one day.",
       source: { label: "EOX, Sentinel-2 cloudless: how the mosaic is made", url: "https://s2maps.eu" } },
@@ -123,7 +120,7 @@
       statusText: "An invited note from a scientist who studies this dust: written from research, not from the place",
       source: { label: "Banks, Heinold and Schepanski (2022), Journal of Geophysical Research: Atmospheres", url: "https://doi.org/10.1029/2022JD036618" } },
     /* First note from a resident. Spoken in Russian in a voice message on 14 December 2026, translated, and approved by the author for publication under his name. */
-    { id: "i3", lat: 46.795, lng: 61.665, r: 10000, kind: "situated", blind: true, from: 2025, to: MAX_YEAR, status: "invited", author: "Akimzhan, driver, Aralsk",
+    { id: "i3", lat: 46.795, lng: 61.665, r: 10000, kind: "situated", blind: true, from: 2025, to: MAX_YEAR, status: "invited", author: "Akimzhan Satybayev, driver and guide, Aralsk",
       text: "Nothing has changed. The water goes away every day; there is little water. The fishermen catch fish while there are fish, but the water is leaving. But people live in Aralsk and in the villages.",
       statusText: "A note from a resident of Aralsk, spoken in Russian and translated into English",
       source: { label: "Voice message, 14 December 2026" } }
@@ -161,7 +158,7 @@
   }
   function radiusLabel(r) { return r <= 1000 ? "within 1 km" : r <= 10000 ? "within 10 km" : "within 40 km"; }
   function statusLabel(n) {
-    if (n.status === "seed") return "One of the first eight notes, written for this study";
+    if (n.status === "seed") return "One of the first seven notes, written for this study";
     if (n.status === "call") return "Open call: this note is waiting for its author";
     if (n.status === "visitor") return "A visitor’s note: one day in the place, not a life there";
     if (n.status === "invited") return n.statusText || "An invited note, written from a distance";

@@ -20,13 +20,14 @@ A static site with no build step and no server code.
 - `assets/app.js`: the application, including the notes and the 1950s shoreline
 - `assets/leaflet.js`, `assets/leaflet.css`: Leaflet 1.9.4
 - `assets/fonts/`: Lexend, self-hosted
+- `NOTE-FORMAT.md`: the note format, version 0.1
 - `_headers`: security headers for Cloudflare (strict content security policy, no third-party scripts, no trackers)
 
 To run it locally, serve the folder from its root, for example `python3 -m http.server`, and open http://localhost:8000.
 
 ## Next steps
 
-A shared database to replace browser storage, interfaces in Kazakh and Russian, review and governance rules written with contributors, and a documented note format.
+A shared database to replace browser storage, interfaces in Kazakh and Russian, review and governance rules written with contributors, and version 1 of the note format (see `NOTE-FORMAT.md`).
 
 ## Licenses
 
